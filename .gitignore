@@ -1,0 +1,20 @@
+# Build output
+target/
+build/
+*.class
+
+# Python
+__pycache__/
+.venv/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local only: assignment sheet, private notes, Claude Code settings
+/final.pdf
+/private/
+.claude/
