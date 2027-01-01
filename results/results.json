@@ -291,34 +291,39 @@
         "expected": "true",
         "actual": "true",
         "passed": true,
-        "reason": "the prompt allows 29 days in February"
+        "reason": "the prompt allows 29 days in February",
+        "python": "true"
       },
       {
         "input": "\"02-30-2020\"",
         "expected": "false",
         "actual": "false",
         "passed": true,
-        "reason": "the prompt allows at most 29 days in February"
+        "reason": "the prompt allows at most 29 days in February",
+        "python": "false"
       },
       {
-        "input": "\"12-31-2020\"",
+        "input": "\"03-31-2000\"",
         "expected": "true",
         "actual": "true",
         "passed": true,
-        "reason": "last day of the last month"
+        "reason": "March has 31 days",
+        "python": "false"
       },
       {
         "input": "\"03-11-2000-99\"",
         "expected": "false",
         "actual": "true",
         "passed": false,
-        "reason": "the format must be mm-dd-yyyy"
+        "reason": "the format must be mm-dd-yyyy",
+        "python": "false"
       }
     ],
     "wrong_programs": [
       {
         "description": "has no February rule",
         "passes_official_tests": true,
+        "caught_by_added_tests": true,
         "input": "\"02-30-2020\"",
         "expected": "false",
         "actual": "true"
@@ -466,27 +471,31 @@
         "expected": "YES",
         "actual": "YES",
         "passed": true,
-        "reason": "3 is prime"
+        "reason": "3 is prime",
+        "python": "YES"
       },
       {
         "input": "Arrays.asList(0, 4), Arrays.asList(0, 9)",
         "expected": "NO",
         "actual": "NO",
         "passed": true,
-        "reason": "4 is not prime"
+        "reason": "4 is not prime",
+        "python": "NO"
       },
       {
         "input": "Arrays.asList(0, 97), Arrays.asList(0, 200)",
         "expected": "YES",
         "actual": "YES",
         "passed": true,
-        "reason": "97 is prime"
+        "reason": "97 is prime",
+        "python": "YES"
       }
     ],
     "wrong_programs": [
       {
         "description": "calls every length above 1 prime",
         "passes_official_tests": true,
+        "caught_by_added_tests": true,
         "input": "Arrays.asList(0, 4), Arrays.asList(0, 9)",
         "expected": "NO",
         "actual": "YES"
@@ -575,27 +584,31 @@
         "expected": "false",
         "actual": "false",
         "passed": true,
-        "reason": "three copies of one number"
+        "reason": "three copies of one number",
+        "python": "false"
       },
       {
         "input": "Arrays.asList(128, 128, 128)",
         "expected": "false",
         "actual": "true",
         "passed": false,
-        "reason": "three copies of one number"
+        "reason": "three copies of one number",
+        "python": "false"
       },
       {
         "input": "Arrays.asList(200, 200)",
         "expected": "true",
         "actual": "true",
         "passed": true,
-        "reason": "only one duplicate"
+        "reason": "only one duplicate",
+        "python": "true"
       }
     ],
     "wrong_programs": [
       {
         "description": "crashes when the list ends with a duplicate",
         "passes_official_tests": true,
+        "caught_by_added_tests": true,
         "input": "Arrays.asList(1, 2, 2)",
         "expected": "true",
         "actual": "ArrayIndexOutOfBoundsException"
@@ -694,14 +707,16 @@
         "expected": "[1, 2]",
         "actual": "[1, 2]",
         "passed": true,
-        "reason": "the smallest neighbour is on the left"
+        "reason": "the smallest neighbour is on the left",
+        "python": "[1, 2]"
       },
       {
         "input": "Arrays.asList(Arrays.asList(4, 2), Arrays.asList(3, 1)), 3",
         "expected": "[1, 2, 1]",
         "actual": "[1, 2, 1]",
         "passed": true,
-        "reason": "the smallest neighbour is above"
+        "reason": "the smallest neighbour is above",
+        "python": "[1, 2, 1]"
       }
     ],
     "wrong_programs": []
@@ -771,21 +786,24 @@
         "expected": "true",
         "actual": "true",
         "passed": true,
-        "reason": "a single withdrawal from zero"
+        "reason": "a single withdrawal from zero",
+        "python": "true"
       },
       {
         "input": "Arrays.asList(5, -5)",
         "expected": "false",
         "actual": "false",
         "passed": true,
-        "reason": "zero is not below zero"
+        "reason": "zero is not below zero",
+        "python": "false"
       },
       {
         "input": "Arrays.asList(2000000000, 2000000000)",
         "expected": "false",
         "actual": "true",
         "passed": false,
-        "reason": "two deposits can never make the balance negative"
+        "reason": "two deposits can never make the balance negative",
+        "python": "false"
       }
     ],
     "wrong_programs": []

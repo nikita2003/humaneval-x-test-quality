@@ -9,18 +9,18 @@ from evaluator.maven_project import java_sources, read_spec_output, write_text
 from evaluator.problems import SpecCheck
 
 
-def check_wrong_programs(root, problem, programs):
+def check_wrong_programs(root, problem, programs, added_tests):
     """Change the reference solution as described, and run the official tests on it.
 
     Each program must fail on its own extra input, which proves that it is wrong.
     """
     return [
-        _check(Path(root) / "wrong" / problem.package / str(i), problem, program)
+        _check(Path(root) / "wrong" / problem.package / str(i), problem, program, added_tests)
         for i, program in enumerate(programs)
     ]
 
 
-def _check(folder, problem, program):
+def _check(folder, problem, program, added_tests):
     if problem.solution_source.count(program.old) != 1:
         raise ValueError(f"the code to change must appear exactly once: {program.old}")
     wrong = replace(
@@ -29,7 +29,7 @@ def _check(folder, problem, program):
 
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
-    solution, tests = java_sources(wrong, [proof])
+    solution, tests = java_sources(wrong, [proof, *added_tests])
     sources = {**solution, **tests}
     del sources["SolutionTest.java"]  # needs JUnit; the official main() is enough here
     for name, text in sources.items():
@@ -37,12 +37,14 @@ def _check(folder, problem, program):
     _run("javac", "-encoding", "UTF-8", "-d", folder, *(folder / name for name in sources),
          check=True)
 
-    result = read_spec_output(_java(folder, problem, "SpecRunner", check=True).stdout, [proof])[0]
+    output = _java(folder, problem, "SpecRunner", check=True).stdout
+    result, *added = read_spec_output(output, [proof, *added_tests])
     if result["passed"]:
         raise ValueError(f"this program is not wrong for {program.arguments}")
     return {
         "description": program.description,
         "passes_official_tests": _java(folder, problem, "Main").returncode == 0,
+        "caught_by_added_tests": any(not test["passed"] for test in added),
         "input": result["input"],
         "expected": result["expected"],
         "actual": result["actual"],

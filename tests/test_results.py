@@ -1,6 +1,6 @@
 import unittest
 
-from evaluator.results import build_result, rank_weakest_first, scan_row, summary_row
+from evaluator.results import build_result, improvement_row, rank_weakest_first, scan_row, summary_row
 
 
 class ResultsTest(unittest.TestCase):
@@ -38,6 +38,17 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(row["reference_bugs_missed"], 1)
         self.assertEqual(row["test_calls"], 6)
         self.assertEqual(row["wrong_programs_accepted"], 1)
+
+
+class ImprovementTest(unittest.TestCase):
+    def test_compares_the_same_measures_before_and_after(self):
+        full = {"line": {"covered": 4, "total": 4}, "branch": {"covered": 4, "total": 4}}
+        before = {"problem": "Java/3", "method": "f", "mutation_score": 50.0,
+                  "branch_coverage": 75.0, "test_calls": 6}
+        row = improvement_row(before, [{"killed": True}] * 3 + [{"killed": False}], full, added=2)
+        self.assertEqual((row["mutation_before"], row["mutation_after"]), (50.0, 75.0))
+        self.assertEqual((row["branch_before"], row["branch_after"]), (75.0, 100.0))
+        self.assertEqual((row["tests_before"], row["tests_after"]), (6, 8))
 
 
 class ScanTest(unittest.TestCase):

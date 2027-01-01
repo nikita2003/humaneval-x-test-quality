@@ -3,6 +3,8 @@
 categories:  the input categories the prompt implies.
 spec_checks: extra inputs with the answer the prompt requires. They run against the
              reference solution, and a mismatch is a reference bug the tests missed.
+added_tests: our improvement of the suite. The reference solution must pass them, because
+             mutation testing needs a correct starting point.
 wrong_programs: small changes that make the solution wrong, each with an input proving it.
 """
 
@@ -39,6 +41,7 @@ class Study:
     categories: list
     spec_checks: list
     wrong_programs: list = field(default_factory=list)
+    added_tests: list = field(default_factory=list)
 
 
 def _balances(operations):
@@ -101,6 +104,11 @@ IS_SORTED = Study(
         WrongProgram("crashes when the list ends with a duplicate",
                      "i < lst.size() - 2", "i <= lst.size() - 2",
                      "Arrays.asList(1, 2, 2)", "true"),
+    ],
+    added_tests=[
+        SpecCheck("Arrays.asList(1, 2, 2)", "true", "the list ends with a duplicate"),
+        SpecCheck("Arrays.asList(5, 5, 5)", "false", "only one value, three times"),
+        SpecCheck("Arrays.asList(200, 200)", "true", "large values, one duplicate"),
     ],
 )
 
@@ -165,13 +173,24 @@ VALID_DATE = Study(
     spec_checks=[
         SpecCheck('"02-29-2020"', "true", "the prompt allows 29 days in February"),
         SpecCheck('"02-30-2020"', "false", "the prompt allows at most 29 days in February"),
-        SpecCheck('"12-31-2020"', "true", "last day of the last month"),
+        SpecCheck('"03-31-2000"', "true", "March has 31 days"),
         SpecCheck('"03-11-2000-99"', "false", "the format must be mm-dd-yyyy"),
     ],
     wrong_programs=[
         WrongProgram("has no February rule",
                      "if (month == 2 && (day < 1 || day > 29)) {", "if (false) {",
                      '"02-30-2020"', "false"),
+    ],
+    added_tests=[
+        SpecCheck('"02-29-2020"', "true", "last day of February"),
+        SpecCheck('"02-30-2020"', "false", "one day too many in February"),
+        SpecCheck('"02-01-2020"', "true", "first day of February"),
+        SpecCheck('"01-31-2020"', "true", "last day of a 31-day month"),
+        SpecCheck('"04-30-2020"', "true", "last day of a 30-day month"),
+        SpecCheck('"04-01-2020"', "true", "first day of a 30-day month"),
+        SpecCheck('"12-31-2020"', "true", "last month"),
+        SpecCheck('"13-01-2020"', "false", "one month too many"),
+        SpecCheck('"06/04/2020"', "false", "wrong separator, an example from the prompt"),
     ],
 )
 
@@ -209,6 +228,12 @@ INTERSECTION = Study(
         WrongProgram("calls every length above 1 prime",
                      "if (length % i == 0) {", "if (false) {",
                      "Arrays.asList(0, 4), Arrays.asList(0, 9)", "NO"),
+    ],
+    added_tests=[
+        SpecCheck("Arrays.asList(0, 3), Arrays.asList(0, 9)", "YES", "smallest odd prime"),
+        SpecCheck("Arrays.asList(0, 4), Arrays.asList(0, 9)", "NO", "smallest non-prime above 1"),
+        SpecCheck("Arrays.asList(0, 9), Arrays.asList(-5, 20)", "NO", "odd but not prime"),
+        SpecCheck("Arrays.asList(0, 97), Arrays.asList(0, 200)", "YES", "large prime"),
     ],
 )
 

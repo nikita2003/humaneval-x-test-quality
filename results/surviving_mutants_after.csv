@@ -1,0 +1,17 @@
+problem,line,code,mutation,status
+Java/124,11,while (!m.isEmpty() && m.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,11,while (!m.isEmpty() && m.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,15,while (!d.isEmpty() && d.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,15,while (!d.isEmpty() && d.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,19,while (!y.isEmpty() && y.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,19,while (!y.isEmpty() && y.charAt(0) == '0') {,removed conditional - replaced equality check with false,SURVIVED
+Java/124,11,while (!m.isEmpty() && m.charAt(0) == '0') {,removed conditional - replaced equality check with true,SURVIVED
+Java/124,15,while (!d.isEmpty() && d.charAt(0) == '0') {,removed conditional - replaced equality check with true,SURVIVED
+Java/124,19,while (!y.isEmpty() && y.charAt(0) == '0') {,removed conditional - replaced equality check with true,SURVIVED
+Java/124,26,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",removed conditional - replaced equality check with true,SURVIVED
+Java/124,23,if (month < 1 || month > 12) {,removed conditional - replaced comparison check with true,SURVIVED
+Java/124,26,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",removed conditional - replaced comparison check with true,SURVIVED
+Java/124,29,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",removed conditional - replaced comparison check with true,SURVIVED
+Java/124,32,if (month == 2 && (day < 1 || day > 29)) {,removed conditional - replaced comparison check with true,SURVIVED
+Java/127,16,if (length == 2) {,removed conditional - replaced equality check with false,SURVIVED
+Java/126,13,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,removed conditional - replaced equality check with true,SURVIVED

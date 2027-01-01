@@ -1,0 +1,4 @@
+problem,method,tests_before,tests_after,mutation_before,mutation_after,branch_before,branch_after
+Java/124,validDate,16,25,43.8,70.8,70.6,82.4
+Java/127,intersection,8,12,47.4,94.7,50.0,100.0
+Java/126,isSorted,13,16,87.5,93.8,100.0,100.0

@@ -56,6 +56,25 @@ def summary_row(result):
     }
 
 
+def improvement_row(before, mutants, coverage, added):
+    """Compare the official suite with the same suite plus our added tests."""
+    return {
+        "problem": before["problem"],
+        "method": before["method"],
+        "tests_before": before["test_calls"],
+        "tests_after": before["test_calls"] + added,
+        "mutation_before": before["mutation_score"],
+        "mutation_after": _percent(sum(m["killed"] for m in mutants), len(mutants)),
+        "branch_before": before["branch_coverage"],
+        "branch_after": _percent(**coverage["branch"]),
+    }
+
+
+def write_improvement(folder, rows, survivors):
+    _write_csv(folder / "improvement.csv", rows)
+    _write_csv(folder / "surviving_mutants_after.csv", survivors)
+
+
 def scan_row(number, method, calls, mutants, coverage):
     """The automatic measures only, for scanning the whole benchmark."""
     killed = sum(m["killed"] for m in mutants)
@@ -88,6 +107,15 @@ def write_results(folder, results):
     _write_csv(folder / "summary.csv", [summary_row(r) for r in results])
     _write_csv(folder / "surviving_mutants.csv", [
         row for r in results for row in survivor_rows(r["problem"], r["survivors"])])
+
+
+def write_reference_checks(folder, results):
+    """Java and Python reference answers, side by side."""
+    _write_csv(folder / "reference_checks.csv", [
+        {"problem": r["problem"], "input": c["input"], "expected": c["expected"],
+         "java": c["actual"], "python": c["python"]}
+        for r in results for c in r["spec_checks"]
+    ])
 
 
 def _write_csv(path, rows):

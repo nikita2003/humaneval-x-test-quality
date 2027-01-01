@@ -1,0 +1,16 @@
+problem,input,expected,java,python
+Java/124,"""02-29-2020""",true,true,true
+Java/124,"""02-30-2020""",false,false,false
+Java/124,"""03-31-2000""",true,true,false
+Java/124,"""03-11-2000-99""",false,true,false
+Java/127,"Arrays.asList(0, 3), Arrays.asList(0, 9)",YES,YES,YES
+Java/127,"Arrays.asList(0, 4), Arrays.asList(0, 9)",NO,NO,NO
+Java/127,"Arrays.asList(0, 97), Arrays.asList(0, 200)",YES,YES,YES
+Java/126,"Arrays.asList(127, 127, 127)",false,false,false
+Java/126,"Arrays.asList(128, 128, 128)",false,true,false
+Java/126,"Arrays.asList(200, 200)",true,true,true
+Java/129,"Arrays.asList(Arrays.asList(4, 3), Arrays.asList(2, 1)), 2","[1, 2]","[1, 2]","[1, 2]"
+Java/129,"Arrays.asList(Arrays.asList(4, 2), Arrays.asList(3, 1)), 3","[1, 2, 1]","[1, 2, 1]","[1, 2, 1]"
+Java/3,Arrays.asList(-1),true,true,true
+Java/3,"Arrays.asList(5, -5)",false,false,false
+Java/3,"Arrays.asList(2000000000, 2000000000)",false,true,false

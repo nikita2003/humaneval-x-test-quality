@@ -27,6 +27,15 @@ class MavenProjectTest(unittest.TestCase):
         self.assertTrue(main.endswith(PROBLEM.test_source))
         self.assertIn("Main.main(", (self.root / "src/test/java/p007/SolutionTest.java").read_text("utf-8"))
 
+    def test_improved_suite_keeps_the_official_tests_and_adds_ours(self):
+        improved = PROBLEM.improved([SpecCheck("List.of(1)", "true", "why")])
+        generate(self.root, [PROBLEM, improved], {})
+        added = (self.root / "src/test/java/p007_improved/SolutionTest.java").read_text("utf-8")
+        official = (self.root / "src/test/java/p007/SolutionTest.java").read_text("utf-8")
+        self.assertIn("Main.main(", added)
+        self.assertIn('assertEquals("true", String.valueOf(s.f(List.of(1))))', added)
+        self.assertNotIn("assertEquals", official)
+
     def test_regenerating_removes_old_problems(self):
         stale = self.root / "src/main/java/p999/Solution.java"
         stale.parent.mkdir(parents=True)

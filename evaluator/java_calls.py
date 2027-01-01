@@ -26,7 +26,7 @@ class UnsupportedExpression(ValueError):
 
 def parse_expression(source):
     """Convert one Java expression to a Python value."""
-    values = _parse_arguments(source)
+    values = parse_arguments(source)
     if len(values) != 1:
         raise UnsupportedExpression(source)
     return values[0]
@@ -37,7 +37,7 @@ def extract_calls(source, method):
     calls, skipped = [], 0
     for match in re.finditer(rf"\bs\.{re.escape(method)}\(", source):
         try:
-            calls.append(_parse_arguments(_until_closing(source, match.end())))
+            calls.append(parse_arguments(_until_closing(source, match.end())))
         except UnsupportedExpression:
             skipped += 1
     return calls, skipped
@@ -54,7 +54,8 @@ def _until_closing(source, start):
     raise UnsupportedExpression("unbalanced parentheses")
 
 
-def _parse_arguments(source):
+def parse_arguments(source):
+    """Convert comma separated Java expressions to a list of Python values."""
     tokens = [m for m in _TOKEN.finditer(source) if m.lastgroup != "generic"]
     values, position = _parse_list(tokens, 0)
     if position != len(tokens):

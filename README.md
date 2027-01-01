@@ -36,6 +36,9 @@ python evaluate.py --scan
 | `results/surviving_mutants.csv` | faulty versions that the official tests accept |
 | `results/scores.png` | mutation score and coverage chart |
 | `results/input_space.png` | input categories chart |
+| `results/improvement.csv`, `improvement.png` | scores before and after adding our tests |
+| `results/surviving_mutants_after.csv` | mutants that survive even with our tests |
+| `results/reference_checks.csv` | Java and Python reference answers to the extra inputs |
 | `results/scan/` | scores of all 164 problems, weakest first |
 
 ## What is measured
@@ -44,7 +47,8 @@ python evaluate.py --scan
 - **Code coverage** ([JaCoCo](https://www.jacoco.org/jacoco/)): lines and branches.
 - **Input-space analysis**: which normal, boundary, empty, invalid and large inputs are used.
 - **Spec checks**: extra inputs whose answer follows from the prompt, run against the
-  reference solution.
+  Java reference solution and the original Python one.
+- **Improved suites**: the official tests plus our added tests, for the suites we improved.
 - **Wrong programs**: believable buggy versions of the solution, run against the official tests.
 
 ## Code
@@ -52,8 +56,9 @@ python evaluate.py --scan
 |---|---|
 | `evaluate.py` | runs all the steps |
 | `evaluator/dataset.py` | downloads and reads the problems |
-| `evaluator/problems.py` | input categories, spec checks and wrong programs per problem |
+| `evaluator/problems.py` | input categories, spec checks, added tests and wrong programs per problem |
 | `evaluator/maven_project.py` | generates and runs the Java project |
+| `evaluator/python_reference.py` | runs the Python reference solution on the same inputs |
 | `evaluator/wrong_programs.py` | checks whether the official tests accept wrong programs |
 | `evaluator/java_calls.py` | reads the inputs from the official tests |
 | `evaluator/reports.py`, `results.py`, `charts.py` | read reports, write tables and charts |

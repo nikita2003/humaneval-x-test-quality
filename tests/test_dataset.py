@@ -41,4 +41,4 @@ class DatasetTest(unittest.TestCase):
 
     def test_corrupt_download_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "checksum"):
-            verify_checksum(b"not the dataset")
+            verify_checksum(b"not the dataset", "java")

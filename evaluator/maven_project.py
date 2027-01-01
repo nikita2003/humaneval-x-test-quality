@@ -1,5 +1,6 @@
 """Generates one Maven project with a package per problem, and runs it."""
 
+import json
 import os
 import shutil
 import subprocess
@@ -9,13 +10,22 @@ TEMPLATE = Path(__file__).resolve().parent.parent / "maven"
 
 # The official tests are a main() method. PIT and JaCoCo need a JUnit test around it.
 _JUNIT_TEST = """package {package};
+{imports}
 
 class SolutionTest {{
     @org.junit.jupiter.api.Test
     void officialTests() throws Exception {{
         Main.main(new String[0]);
     }}
-}}
+{added}}}
+"""
+
+_ADDED_TEST = """
+    @org.junit.jupiter.api.Test
+    void added{index}() throws Exception {{
+        Solution s = new Solution();
+        org.junit.jupiter.api.Assertions.{assertion};
+    }}
 """
 
 _SPEC_RUNNER = """package {package};
@@ -53,7 +63,8 @@ def java_sources(problem, spec_checks):
     solution = {"Solution.java": header + problem.solution_source}
     tests = {
         "Main.java": header + imports + "\n" + problem.test_source,
-        "SolutionTest.java": _JUNIT_TEST.format(package=problem.package),
+        "SolutionTest.java": _JUNIT_TEST.format(
+            package=problem.package, imports=imports, added=_added_tests(problem)),
     }
     if spec_checks:
         calls = "\n".join(
@@ -63,6 +74,15 @@ def java_sources(problem, spec_checks):
         tests["SpecRunner.java"] = _SPEC_RUNNER.format(
             package=problem.package, imports=imports, calls=calls)
     return solution, tests
+
+
+def _added_tests(problem):
+    return "".join(
+        _ADDED_TEST.format(index=i, assertion=(
+            f"assertEquals({json.dumps(test.expected)}, "
+            f"String.valueOf(s.{problem.method}({test.arguments})))"))
+        for i, test in enumerate(problem.added_tests)
+    )
 
 
 def generate(root, problems, spec_checks):
