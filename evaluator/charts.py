@@ -56,7 +56,7 @@ def draw_input_space(path, results):
 
 
 def draw_improvement(path, rows):
-    figure, axes = plt.subplots(figsize=(8, 1.2 + 0.8 * len(rows)), layout="constrained")
+    figure, axes = plt.subplots(figsize=(8, 1.0 + 0.57 * len(rows)), layout="constrained")
     series = (("mutation_before", "Official tests", "#b4b4b4"),
               ("mutation_after", "Official tests + ours", FULL))
     for offset, (key, label, color) in enumerate(series):
@@ -82,7 +82,7 @@ def _finish_percent_axes(axes, rows):
 
 def draw_score_distribution(path, rows):
     scores = [r["mutation_score"] for r in rows if r["mutation_score"] is not None]
-    figure, axes = plt.subplots(figsize=(8, 4), layout="constrained")
+    figure, axes = plt.subplots(figsize=(8, 2.7), layout="constrained")
     counts, edges, bars = axes.hist(scores, bins=range(0, 101, 10), rwidth=0.9, color=FULL)
     axes.bar_label(bars, [f"{int(c)}" if c else "" for c in counts], padding=2, color=INK)
     axes.set_xticks(edges, [f"{int(e)}%" for e in edges], color=MUTED)

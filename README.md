@@ -5,6 +5,8 @@ Final project, Intro to Software Engineering.
 A tool that measures how good the official Java tests of the
 [HumanEval-X](https://huggingface.co/datasets/THUDM/humaneval-x) benchmark are.
 
+**Report:** [report/report.pdf](report/report.pdf)
+
 ## Setup
 You need **JDK 17 or newer**, **Python 3.11 or newer**, and internet access for the first run.
 Maven is not needed: the included Maven Wrapper downloads it.
