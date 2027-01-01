@@ -34,6 +34,19 @@ class InputSpaceTest(unittest.TestCase):
         self.assertIn("1 is in a corner", hits(129, [[[1, 2], [3, 4]], 1]))
         self.assertIn("1 is on an edge", hits(129, [[[2, 1, 3], [4, 5, 6], [7, 8, 9]], 2]))
 
+    def test_valid_date_february_and_format(self):
+        self.assertIn("February date", hits(124, ["02-29-2020"]))
+        self.assertNotIn("February date", hits(124, ["03-11-2000"]))
+        self.assertIn("day 0", hits(124, ["04-0-2040"]))
+        self.assertIn("wrong format", hits(124, ["2003-04"]))
+        self.assertNotIn("wrong format", hits(124, ["03-11-2000"]))
+
+    def test_intersection_uses_the_length_of_the_overlap(self):
+        self.assertIn("length is a prime above 2", hits(127, [[0, 9], [4, 20]]))
+        self.assertIn("length is not prime (4 or more)", hits(127, [[0, 9], [0, 9]]))
+        self.assertIn("intervals do not meet", hits(127, [[1, 2], [3, 5]]))
+        self.assertIn("intervals share one point", hits(127, [[1, 2], [2, 3]]))
+
     def test_every_studied_problem_covers_all_five_kinds(self):
         for number, study in STUDIED.items():
             with self.subTest(number):

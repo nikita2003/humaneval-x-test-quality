@@ -43,29 +43,40 @@ public class SpecRunner {{
 """
 
 
+def java_sources(problem, spec_checks):
+    """Return the solution files and the test files, as two {name: text} dictionaries.
+
+    The official code is unchanged apart from its package.
+    """
+    header = f"package {problem.package};\n"
+    imports = "\n".join(problem.imports)
+    solution = {"Solution.java": header + problem.solution_source}
+    tests = {
+        "Main.java": header + imports + "\n" + problem.test_source,
+        "SolutionTest.java": _JUNIT_TEST.format(package=problem.package),
+    }
+    if spec_checks:
+        calls = "\n".join(
+            f"        print({i}, () -> s.{problem.method}({check.arguments}));"
+            for i, check in enumerate(spec_checks)
+        )
+        tests["SpecRunner.java"] = _SPEC_RUNNER.format(
+            package=problem.package, imports=imports, calls=calls)
+    return solution, tests
+
+
 def generate(root, problems, spec_checks):
-    """Write the project. The official code is unchanged apart from its package."""
+    """Write the Maven project, replacing any earlier one."""
     root = Path(root)
     shutil.rmtree(root / "src", ignore_errors=True)
     shutil.rmtree(root / "target", ignore_errors=True)
     for problem in problems:
-        main = root / "src/main/java" / problem.package
-        test = root / "src/test/java" / problem.package
-        main.mkdir(parents=True)
-        test.mkdir(parents=True)
-        header = f"package {problem.package};\n"
-        imports = "\n".join(problem.imports)
-        _write(main / "Solution.java", header + problem.solution_source)
-        _write(test / "Main.java", header + imports + "\n" + problem.test_source)
-        _write(test / "SolutionTest.java", _JUNIT_TEST.format(package=problem.package))
-        checks = spec_checks.get(problem.number)
-        if checks:
-            calls = "\n".join(
-                f"        print({i}, () -> s.{problem.method}({check.arguments}));"
-                for i, check in enumerate(checks)
-            )
-            _write(test / "SpecRunner.java", _SPEC_RUNNER.format(
-                package=problem.package, imports=imports, calls=calls))
+        solution, tests = java_sources(problem, spec_checks.get(problem.number))
+        for kind, files in (("main", solution), ("test", tests)):
+            folder = root / "src" / kind / "java" / problem.package
+            folder.mkdir(parents=True)
+            for name, text in files.items():
+                write_text(folder / name, text)
     shutil.copy(TEMPLATE / "pom.xml", root / "pom.xml")
 
 
@@ -110,5 +121,5 @@ def read_spec_output(output, checks):
     ]
 
 
-def _write(path, text):
+def write_text(path, text):
     path.write_text(text, encoding="utf-8", newline="\n")

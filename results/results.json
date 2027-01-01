@@ -1,84 +1,495 @@
 [
   {
-    "problem": "Java/3",
-    "method": "belowZero",
-    "difficulty": "easy",
-    "test_calls": 6,
+    "problem": "Java/124",
+    "method": "validDate",
+    "difficulty": "medium",
+    "test_calls": 16,
     "unreadable_calls": 0,
-    "mutants_killed": 6,
-    "mutants_total": 6,
-    "mutation_score": 100.0,
-    "line_coverage": 100.0,
-    "branch_coverage": 100.0,
-    "survivors": [],
+    "mutants_killed": 21,
+    "mutants_total": 48,
+    "mutation_score": 43.8,
+    "line_coverage": 91.7,
+    "branch_coverage": 70.6,
+    "survivors": [
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 23,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (month < 1 || month > 12) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 26,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 29,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 29,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 11,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!m.isEmpty() && m.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 11,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!m.isEmpty() && m.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 15,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!d.isEmpty() && d.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 15,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!d.isEmpty() && d.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 19,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!y.isEmpty() && y.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 19,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "while (!y.isEmpty() && y.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 11,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "while (!m.isEmpty() && m.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 15,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "while (!d.isEmpty() && d.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 19,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "while (!y.isEmpty() && y.charAt(0) == '0') {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 26,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 29,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_ORDER_ELSE",
+        "description": "removed conditional - replaced comparison check with false",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_ORDER_ELSE",
+        "description": "removed conditional - replaced comparison check with false",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 23,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "if (month < 1 || month > 12) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 26,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 29,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 32,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "if (month == 2 && (day < 1 || day > 29)) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 33,
+        "mutator": "BooleanTrueReturnValsMutator",
+        "description": "replaced boolean return with true for p124/Solution::validDate",
+        "code": "return false;"
+      }
+    ],
     "input_categories": [
       {
         "kind": "normal",
-        "label": "balance goes below zero",
+        "label": "31-day month",
         "tests": 3
       },
       {
         "kind": "normal",
-        "label": "balance stays at or above zero",
-        "tests": 3
+        "label": "30-day month",
+        "tests": 5
       },
       {
-        "kind": "boundary",
-        "label": "balance returns to exactly 0",
-        "tests": 3
-      },
-      {
-        "kind": "boundary",
-        "label": "first operation is a withdrawal",
+        "kind": "normal",
+        "label": "February date",
         "tests": 0
       },
       {
         "kind": "boundary",
-        "label": "single operation",
+        "label": "day 0",
+        "tests": 1
+      },
+      {
+        "kind": "boundary",
+        "label": "last valid day of a month",
+        "tests": 0
+      },
+      {
+        "kind": "boundary",
+        "label": "one day too many",
+        "tests": 2
+      },
+      {
+        "kind": "boundary",
+        "label": "month 12",
+        "tests": 0
+      },
+      {
+        "kind": "boundary",
+        "label": "month 0 or 13",
         "tests": 0
       },
       {
         "kind": "empty",
-        "label": "no operations",
+        "label": "empty text",
         "tests": 1
       },
       {
         "kind": "invalid",
-        "label": "null operation",
-        "tests": 0
+        "label": "wrong format",
+        "tests": 6
       },
       {
         "kind": "large",
-        "label": "100+ operations",
-        "tests": 0
-      },
-      {
-        "kind": "large",
-        "label": "balance passes the int range",
+        "label": "longer than mm-dd-yyyy",
         "tests": 0
       }
     ],
     "spec_checks": [
       {
-        "input": "Arrays.asList(-1)",
+        "input": "\"02-29-2020\"",
         "expected": "true",
         "actual": "true",
         "passed": true,
-        "reason": "a single withdrawal from zero"
+        "reason": "the prompt allows 29 days in February"
       },
       {
-        "input": "Arrays.asList(5, -5)",
+        "input": "\"02-30-2020\"",
         "expected": "false",
         "actual": "false",
         "passed": true,
-        "reason": "zero is not below zero"
+        "reason": "the prompt allows at most 29 days in February"
       },
       {
-        "input": "Arrays.asList(2000000000, 2000000000)",
+        "input": "\"12-31-2020\"",
+        "expected": "true",
+        "actual": "true",
+        "passed": true,
+        "reason": "last day of the last month"
+      },
+      {
+        "input": "\"03-11-2000-99\"",
         "expected": "false",
         "actual": "true",
         "passed": false,
-        "reason": "two deposits can never make the balance negative"
+        "reason": "the format must be mm-dd-yyyy"
+      }
+    ],
+    "wrong_programs": [
+      {
+        "description": "has no February rule",
+        "passes_official_tests": true,
+        "input": "\"02-30-2020\"",
+        "expected": "false",
+        "actual": "true"
+      }
+    ]
+  },
+  {
+    "problem": "Java/127",
+    "method": "intersection",
+    "difficulty": "medium",
+    "test_calls": 8,
+    "unreadable_calls": 0,
+    "mutants_killed": 9,
+    "mutants_total": 19,
+    "mutation_score": 47.4,
+    "line_coverage": 71.4,
+    "branch_coverage": 50.0,
+    "survivors": [
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 19,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "for (int i = 2; i < length; i++) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 20,
+        "mutator": "MathMutator",
+        "description": "Replaced integer modulus with multiplication",
+        "code": "if (length % i == 0) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 16,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "if (length == 2) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 20,
+        "mutator": "RemoveConditionalMutator_EQUAL_ELSE",
+        "description": "removed conditional - replaced equality check with false",
+        "code": "if (length % i == 0) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 16,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (length == 2) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 20,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (length % i == 0) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 19,
+        "mutator": "RemoveConditionalMutator_ORDER_ELSE",
+        "description": "removed conditional - replaced comparison check with false",
+        "code": "for (int i = 2; i < length; i++) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 19,
+        "mutator": "RemoveConditionalMutator_ORDER_IF",
+        "description": "removed conditional - replaced comparison check with true",
+        "code": "for (int i = 2; i < length; i++) {"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 21,
+        "mutator": "EmptyObjectReturnValsMutator",
+        "description": "replaced return value with \"\" for p127/Solution::intersection",
+        "code": "return \"NO\";"
+      },
+      {
+        "killed": false,
+        "status": "NO_COVERAGE",
+        "line": 24,
+        "mutator": "EmptyObjectReturnValsMutator",
+        "description": "replaced return value with \"\" for p127/Solution::intersection",
+        "code": "return \"YES\";"
+      }
+    ],
+    "input_categories": [
+      {
+        "kind": "normal",
+        "label": "length is a prime above 2",
+        "tests": 0
+      },
+      {
+        "kind": "normal",
+        "label": "length is not prime (4 or more)",
+        "tests": 0
+      },
+      {
+        "kind": "boundary",
+        "label": "intervals share one point",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "length 1",
+        "tests": 2
+      },
+      {
+        "kind": "boundary",
+        "label": "length 2 (smallest prime)",
+        "tests": 2
+      },
+      {
+        "kind": "empty",
+        "label": "intervals do not meet",
+        "tests": 1
+      },
+      {
+        "kind": "invalid",
+        "label": "start is after end",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "length of 100 or more",
+        "tests": 0
+      }
+    ],
+    "spec_checks": [
+      {
+        "input": "Arrays.asList(0, 3), Arrays.asList(0, 9)",
+        "expected": "YES",
+        "actual": "YES",
+        "passed": true,
+        "reason": "3 is prime"
+      },
+      {
+        "input": "Arrays.asList(0, 4), Arrays.asList(0, 9)",
+        "expected": "NO",
+        "actual": "NO",
+        "passed": true,
+        "reason": "4 is not prime"
+      },
+      {
+        "input": "Arrays.asList(0, 97), Arrays.asList(0, 200)",
+        "expected": "YES",
+        "actual": "YES",
+        "passed": true,
+        "reason": "97 is prime"
+      }
+    ],
+    "wrong_programs": [
+      {
+        "description": "calls every length above 1 prime",
+        "passes_official_tests": true,
+        "input": "Arrays.asList(0, 4), Arrays.asList(0, 9)",
+        "expected": "NO",
+        "actual": "YES"
       }
     ]
   },
@@ -179,6 +590,15 @@
         "actual": "true",
         "passed": true,
         "reason": "only one duplicate"
+      }
+    ],
+    "wrong_programs": [
+      {
+        "description": "crashes when the list ends with a duplicate",
+        "passes_official_tests": true,
+        "input": "Arrays.asList(1, 2, 2)",
+        "expected": "true",
+        "actual": "ArrayIndexOutOfBoundsException"
       }
     ]
   },
@@ -283,6 +703,91 @@
         "passed": true,
         "reason": "the smallest neighbour is above"
       }
-    ]
+    ],
+    "wrong_programs": []
+  },
+  {
+    "problem": "Java/3",
+    "method": "belowZero",
+    "difficulty": "easy",
+    "test_calls": 6,
+    "unreadable_calls": 0,
+    "mutants_killed": 6,
+    "mutants_total": 6,
+    "mutation_score": 100.0,
+    "line_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "survivors": [],
+    "input_categories": [
+      {
+        "kind": "normal",
+        "label": "balance goes below zero",
+        "tests": 3
+      },
+      {
+        "kind": "normal",
+        "label": "balance stays at or above zero",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "balance returns to exactly 0",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "first operation is a withdrawal",
+        "tests": 0
+      },
+      {
+        "kind": "boundary",
+        "label": "single operation",
+        "tests": 0
+      },
+      {
+        "kind": "empty",
+        "label": "no operations",
+        "tests": 1
+      },
+      {
+        "kind": "invalid",
+        "label": "null operation",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "100+ operations",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "balance passes the int range",
+        "tests": 0
+      }
+    ],
+    "spec_checks": [
+      {
+        "input": "Arrays.asList(-1)",
+        "expected": "true",
+        "actual": "true",
+        "passed": true,
+        "reason": "a single withdrawal from zero"
+      },
+      {
+        "input": "Arrays.asList(5, -5)",
+        "expected": "false",
+        "actual": "false",
+        "passed": true,
+        "reason": "zero is not below zero"
+      },
+      {
+        "input": "Arrays.asList(2000000000, 2000000000)",
+        "expected": "false",
+        "actual": "true",
+        "passed": false,
+        "reason": "two deposits can never make the balance negative"
+      }
+    ],
+    "wrong_programs": []
   }
 ]

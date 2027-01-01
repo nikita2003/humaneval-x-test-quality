@@ -12,7 +12,8 @@ run on all 164 (step 2).
 | Java/126 `isSorted` | medium | the reference solution is wrong for repeated values above 127 |
 | Java/129 `minPath` | harder | 2D grid, four neighbour checks |
 
-These are provisional. The final selection comes from the 164-problem scan.
+After the 164-problem scan, the two weakest suites were added: Java/124 `validDate` and
+Java/127 `intersection`. Java/3 stays as a suite with perfect scores.
 
 ## How it works
 1. **Load**: download the dataset once from a pinned revision, and check its hash.

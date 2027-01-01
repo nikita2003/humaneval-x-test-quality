@@ -45,14 +45,16 @@ python evaluate.py --scan
 - **Input-space analysis**: which normal, boundary, empty, invalid and large inputs are used.
 - **Spec checks**: extra inputs whose answer follows from the prompt, run against the
   reference solution.
+- **Wrong programs**: believable buggy versions of the solution, run against the official tests.
 
 ## Code
 | Path | Role |
 |---|---|
 | `evaluate.py` | runs all the steps |
 | `evaluator/dataset.py` | downloads and reads the problems |
-| `evaluator/problems.py` | input categories and spec checks per problem |
+| `evaluator/problems.py` | input categories, spec checks and wrong programs per problem |
 | `evaluator/maven_project.py` | generates and runs the Java project |
+| `evaluator/wrong_programs.py` | checks whether the official tests accept wrong programs |
 | `evaluator/java_calls.py` | reads the inputs from the official tests |
 | `evaluator/reports.py`, `results.py`, `charts.py` | read reports, write tables and charts |
 | `maven/` | build file with pinned tool versions, and the Maven Wrapper |

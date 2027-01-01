@@ -5,7 +5,7 @@ import json
 
 
 def build_result(number, method, difficulty, source, coverage, mutants, categories,
-                 calls, skipped_calls, spec_checks):
+                 calls, skipped_calls, spec_checks, wrong_programs):
     killed = sum(m["killed"] for m in mutants)
     return {
         "problem": f"Java/{number}",
@@ -21,6 +21,7 @@ def build_result(number, method, difficulty, source, coverage, mutants, categori
         "survivors": find_survivors(source, mutants),
         "input_categories": categories,
         "spec_checks": spec_checks,
+        "wrong_programs": wrong_programs,
     }
 
 
@@ -50,6 +51,8 @@ def summary_row(result):
         "missing_categories": "; ".join(
             c["label"] for c in result["input_categories"] if not c["tests"]),
         "reference_bugs_missed": sum(not c["passed"] for c in result["spec_checks"]),
+        "wrong_programs_accepted": sum(
+            p["passes_official_tests"] for p in result["wrong_programs"]),
     }
 
 

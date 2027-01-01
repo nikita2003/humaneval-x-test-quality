@@ -3,10 +3,12 @@
 categories:  the input categories the prompt implies.
 spec_checks: extra inputs with the answer the prompt requires. They run against the
              reference solution, and a mismatch is a reference bug the tests missed.
+wrong_programs: small changes that make the solution wrong, each with an input proving it.
 """
 
+import re
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import accumulate
 
 from evaluator.input_space import Category
@@ -23,10 +25,20 @@ class SpecCheck:
 
 
 @dataclass(frozen=True)
+class WrongProgram:
+    description: str
+    old: str  # code of the reference solution
+    new: str  # what replaces it
+    arguments: str  # Java source of an input that proves the program wrong
+    expected: str
+
+
+@dataclass(frozen=True)
 class Study:
     difficulty: str
     categories: list
     spec_checks: list
+    wrong_programs: list = field(default_factory=list)
 
 
 def _balances(operations):
@@ -85,6 +97,11 @@ IS_SORTED = Study(
         SpecCheck("Arrays.asList(128, 128, 128)", "false", "three copies of one number"),
         SpecCheck("Arrays.asList(200, 200)", "true", "only one duplicate"),
     ],
+    wrong_programs=[
+        WrongProgram("crashes when the list ends with a duplicate",
+                     "i < lst.size() - 2", "i <= lst.size() - 2",
+                     "Arrays.asList(1, 2, 2)", "true"),
+    ],
 )
 
 MIN_PATH = Study(
@@ -110,4 +127,89 @@ MIN_PATH = Study(
     ],
 )
 
-STUDIED = {3: BELOW_ZERO, 126: IS_SORTED, 129: MIN_PATH}
+
+def _date_numbers(date):
+    """Month and day, or (None, None) if the text is not three numbers."""
+    match = re.fullmatch(r"(\d+)-(\d+)-(\d+)", date)
+    return (int(match[1]), int(match[2])) if match else (None, None)
+
+
+def _month_is(*months):
+    return lambda date: _date_numbers(date)[0] in months
+
+
+def _date_is(*dates):
+    return lambda date: _date_numbers(date) in dates
+
+
+VALID_DATE = Study(
+    difficulty="medium",
+    categories=[
+        Category("normal", "31-day month", _month_is(1, 3, 5, 7, 8, 10, 12)),
+        Category("normal", "30-day month", _month_is(4, 6, 9, 11)),
+        Category("normal", "February date", _month_is(2)),
+        Category("boundary", "day 0", lambda date: _date_numbers(date)[1] == 0),
+        Category("boundary", "last valid day of a month",
+                 _date_is(*((m, 31) for m in (1, 3, 5, 7, 8, 10, 12)),
+                          *((m, 30) for m in (4, 6, 9, 11)), (2, 29))),
+        Category("boundary", "one day too many",
+                 _date_is(*((m, 32) for m in (1, 3, 5, 7, 8, 10, 12)),
+                          *((m, 31) for m in (4, 6, 9, 11)), (2, 30))),
+        Category("boundary", "month 12", _month_is(12)),
+        Category("boundary", "month 0 or 13", _month_is(0, 13)),
+        Category("empty", "empty text", lambda date: date == ""),
+        Category("invalid", "wrong format",
+                 lambda date: date != "" and not re.fullmatch(r"\d\d-\d\d-\d{4}", date)),
+        Category("large", "longer than mm-dd-yyyy", lambda date: len(date) > 10),
+    ],
+    spec_checks=[
+        SpecCheck('"02-29-2020"', "true", "the prompt allows 29 days in February"),
+        SpecCheck('"02-30-2020"', "false", "the prompt allows at most 29 days in February"),
+        SpecCheck('"12-31-2020"', "true", "last day of the last month"),
+        SpecCheck('"03-11-2000-99"', "false", "the format must be mm-dd-yyyy"),
+    ],
+    wrong_programs=[
+        WrongProgram("has no February rule",
+                     "if (month == 2 && (day < 1 || day > 29)) {", "if (false) {",
+                     '"02-30-2020"', "false"),
+    ],
+)
+
+
+def _overlap(first, second):
+    return min(first[1], second[1]) - max(first[0], second[0])
+
+
+def _is_prime(n):
+    return n > 1 and all(n % i for i in range(2, int(n**0.5) + 1))
+
+
+def _overlap_is(condition):
+    return lambda first, second: condition(_overlap(first, second))
+
+
+INTERSECTION = Study(
+    difficulty="medium",
+    categories=[
+        Category("normal", "length is a prime above 2", _overlap_is(lambda n: n > 2 and _is_prime(n))),
+        Category("normal", "length is not prime (4 or more)", _overlap_is(lambda n: n > 3 and not _is_prime(n))),
+        Category("boundary", "intervals share one point", _overlap_is(lambda n: n == 0)),
+        Category("boundary", "length 1", _overlap_is(lambda n: n == 1)),
+        Category("boundary", "length 2 (smallest prime)", _overlap_is(lambda n: n == 2)),
+        Category("empty", "intervals do not meet", _overlap_is(lambda n: n < 0)),
+        Category("invalid", "start is after end", lambda a, b: a[0] > a[1] or b[0] > b[1]),
+        Category("large", "length of 100 or more", _overlap_is(lambda n: n >= 100)),
+    ],
+    spec_checks=[
+        SpecCheck("Arrays.asList(0, 3), Arrays.asList(0, 9)", "YES", "3 is prime"),
+        SpecCheck("Arrays.asList(0, 4), Arrays.asList(0, 9)", "NO", "4 is not prime"),
+        SpecCheck("Arrays.asList(0, 97), Arrays.asList(0, 200)", "YES", "97 is prime"),
+    ],
+    wrong_programs=[
+        WrongProgram("calls every length above 1 prime",
+                     "if (length % i == 0) {", "if (false) {",
+                     "Arrays.asList(0, 4), Arrays.asList(0, 9)", "NO"),
+    ],
+)
+
+STUDIED = {124: VALID_DATE, 127: INTERSECTION, 126: IS_SORTED, 129: MIN_PATH, 3: BELOW_ZERO}

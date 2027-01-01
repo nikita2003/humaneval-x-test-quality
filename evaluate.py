@@ -16,6 +16,7 @@ from evaluator.results import (
     build_result, find_survivors, rank_weakest_first, scan_row, summary_row, survivor_rows,
     write_results, write_scan,
 )
+from evaluator.wrong_programs import check_wrong_programs
 
 ROOT = Path(__file__).resolve().parent
 PROBLEM_COUNT = 164
@@ -50,6 +51,7 @@ def evaluate(numbers):
             categories=analyse(study.categories, calls),
             calls=len(calls), skipped_calls=skipped,
             spec_checks=maven_project.run_spec_checks(PROJECT, problem, study.spec_checks),
+            wrong_programs=check_wrong_programs(PROJECT, problem, study.wrong_programs),
         ))
     return results
 
@@ -101,6 +103,11 @@ def main():
             if not check["passed"]:
                 print(f"  REFERENCE BUG: {result['method']}({check['input']}) returned "
                       f"{check['actual']}, expected {check['expected']}")
+        for program in result["wrong_programs"]:
+            verdict = "ACCEPTED" if program["passes_official_tests"] else "rejected"
+            print(f"  WRONG PROGRAM {verdict} by the official tests: {program['description']}; "
+                  f"{result['method']}({program['input']}) gives {program['actual']}, "
+                  f"expected {program['expected']}")
     print(f"\nResults written to {options.output}")
 
 

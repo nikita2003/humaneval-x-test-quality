@@ -1,4 +1,6 @@
-problem,method,difficulty,test_calls,mutants_killed,mutants_total,mutation_score,line_coverage,branch_coverage,missing_categories,reference_bugs_missed
-Java/3,belowZero,easy,6,6,6,100.0,100.0,100.0,first operation is a withdrawal; single operation; null operation; 100+ operations; balance passes the int range,1
-Java/126,isSorted,medium,13,14,16,87.5,100.0,100.0,negative number; 100+ elements; value above 127 appears 3+ times,1
-Java/129,minPath,hard,11,29,31,93.5,100.0,100.0,empty grid; k below 1; 10x10 grid or larger; k of 100 or more,0
+problem,method,difficulty,test_calls,mutants_killed,mutants_total,mutation_score,line_coverage,branch_coverage,missing_categories,reference_bugs_missed,wrong_programs_accepted
+Java/124,validDate,medium,16,21,48,43.8,91.7,70.6,February date; last valid day of a month; month 12; month 0 or 13; longer than mm-dd-yyyy,1,1
+Java/127,intersection,medium,8,9,19,47.4,71.4,50.0,length is a prime above 2; length is not prime (4 or more); start is after end; length of 100 or more,0,1
+Java/126,isSorted,medium,13,14,16,87.5,100.0,100.0,negative number; 100+ elements; value above 127 appears 3+ times,1,1
+Java/129,minPath,hard,11,29,31,93.5,100.0,100.0,empty grid; k below 1; 10x10 grid or larger; k of 100 or more,0,0
+Java/3,belowZero,easy,6,6,6,100.0,100.0,100.0,first operation is a withdrawal; single operation; null operation; 100+ operations; balance passes the int range,1,0

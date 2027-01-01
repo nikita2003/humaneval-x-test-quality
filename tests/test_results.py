@@ -17,6 +17,7 @@ class ResultsTest(unittest.TestCase):
             categories=[{"kind": "normal", "label": "a", "tests": 2}, {"kind": "large", "label": "b", "tests": 0}],
             calls=5, skipped_calls=1,
             spec_checks=[{"passed": False}, {"passed": True}],
+            wrong_programs=[{"passes_official_tests": True}, {"passes_official_tests": False}],
         )
 
     def test_scores(self):
@@ -36,6 +37,7 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(row["missing_categories"], "b")
         self.assertEqual(row["reference_bugs_missed"], 1)
         self.assertEqual(row["test_calls"], 6)
+        self.assertEqual(row["wrong_programs_accepted"], 1)
 
 
 class ScanTest(unittest.TestCase):
