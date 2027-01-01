@@ -1,0 +1,113 @@
+"""Generates one Maven project with a package per problem, and runs it."""
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+TEMPLATE = Path(__file__).resolve().parent.parent / "maven"
+
+# The official tests are a main() method. PIT and JaCoCo need a JUnit test around it.
+_JUNIT_TEST = """package {package};
+
+class SolutionTest {{
+    @org.junit.jupiter.api.Test
+    void officialTests() throws Exception {{
+        Main.main(new String[0]);
+    }}
+}}
+"""
+
+_SPEC_RUNNER = """package {package};
+{imports}
+
+/** Prints what the reference solution returns for each extra input. */
+public class SpecRunner {{
+    interface Call {{ Object run() throws Exception; }}
+
+    static void print(int index, Call call) {{
+        String result;
+        try {{
+            result = String.valueOf(call.run());
+        }} catch (Throwable error) {{
+            result = error.getClass().getSimpleName();
+        }}
+        System.out.println(index + "\\t" + result);
+    }}
+
+    public static void main(String[] args) {{
+        Solution s = new Solution();
+{calls}
+    }}
+}}
+"""
+
+
+def generate(root, problems, spec_checks):
+    """Write the project. The official code is unchanged apart from its package."""
+    root = Path(root)
+    shutil.rmtree(root / "src", ignore_errors=True)
+    shutil.rmtree(root / "target", ignore_errors=True)
+    for problem in problems:
+        main = root / "src/main/java" / problem.package
+        test = root / "src/test/java" / problem.package
+        main.mkdir(parents=True)
+        test.mkdir(parents=True)
+        header = f"package {problem.package};\n"
+        imports = "\n".join(problem.imports)
+        _write(main / "Solution.java", header + problem.solution_source)
+        _write(test / "Main.java", header + imports + "\n" + problem.test_source)
+        _write(test / "SolutionTest.java", _JUNIT_TEST.format(package=problem.package))
+        checks = spec_checks.get(problem.number)
+        if checks:
+            calls = "\n".join(
+                f"        print({i}, () -> s.{problem.method}({check.arguments}));"
+                for i, check in enumerate(checks)
+            )
+            _write(test / "SpecRunner.java", _SPEC_RUNNER.format(
+                package=problem.package, imports=imports, calls=calls))
+    shutil.copy(TEMPLATE / "pom.xml", root / "pom.xml")
+
+
+def run_maven(root):
+    """Run the tests with coverage, then mutation testing."""
+    wrapper = [str(TEMPLATE / "mvnw.cmd")] if os.name == "nt" else ["sh", str(TEMPLATE / "mvnw")]
+    goals = ["test", "org.pitest:pitest-maven:mutationCoverage"]
+    log = Path(root) / "maven.log"
+    with open(log, "w", encoding="utf-8") as output:
+        code = subprocess.run(
+            [*wrapper, "-B", "-f", str(Path(root) / "pom.xml"), *goals],
+            stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+        ).returncode
+    if code:
+        tail = log.read_text("utf-8", errors="replace").splitlines()[-30:]
+        raise RuntimeError("Maven failed. Full log: %s\n%s" % (log, "\n".join(tail)))
+
+
+def run_spec_checks(root, problem, checks):
+    classes = os.pathsep.join(str(Path(root) / "target" / d) for d in ("classes", "test-classes"))
+    done = subprocess.run(
+        ["java", "-cp", classes, f"{problem.package}.SpecRunner"],
+        capture_output=True, text=True, timeout=60, check=True,
+    )
+    return read_spec_output(done.stdout, checks)
+
+
+def read_spec_output(output, checks):
+    actual = dict(line.split("\t", 1) for line in output.splitlines())
+    if len(actual) != len(checks):
+        raise ValueError(f"expected {len(checks)} spec results, got {len(actual)}")
+    return [
+        {
+            "input": check.arguments,
+            "expected": check.expected,
+            "actual": actual[str(i)],
+            "passed": actual[str(i)] == check.expected,
+            "reason": check.reason,
+        }
+        for i, check in enumerate(checks)
+    ]
+
+
+def _write(path, text):
+    path.write_text(text, encoding="utf-8", newline="\n")

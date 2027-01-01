@@ -2,8 +2,55 @@
 
 Final project, Intro to Software Engineering.
 
-An automated tool that measures the quality of the Java test suites in the
-[HumanEval-X](https://huggingface.co/datasets/THUDM/humaneval-x) benchmark using
-mutation testing, code coverage and input-space analysis.
+A tool that measures how good the official Java tests of the
+[HumanEval-X](https://huggingface.co/datasets/THUDM/humaneval-x) benchmark are.
 
-**Status:** in progress. Setup and reproduction instructions will be added with the tool.
+## Setup
+You need **JDK 17 or newer**, **Python 3.11 or newer**, and internet access for the first run.
+Maven is not needed: the included Maven Wrapper downloads it.
+
+```
+python -m pip install -r requirements.txt
+```
+
+## Run
+```
+python evaluate.py
+```
+
+This downloads the dataset, runs everything and writes `results/`. The first run takes a
+minute or more because it downloads the tools. To evaluate only some problems:
+`python evaluate.py --problems 3 126`.
+
+## Output
+| File | Content |
+|---|---|
+| `results/summary.csv` | one row of scores per problem |
+| `results/results.json` | all details |
+| `results/surviving_mutants.csv` | faulty versions that the official tests accept |
+| `results/scores.png` | mutation score and coverage chart |
+| `results/input_space.png` | input categories chart |
+
+## What is measured
+- **Mutation testing** ([PIT](https://pitest.org), `STRONGER` mutators): killed mutants / total
+  mutants. Timeouts count as killed.
+- **Code coverage** ([JaCoCo](https://www.jacoco.org/jacoco/)): lines and branches.
+- **Input-space analysis**: which normal, boundary, empty, invalid and large inputs are used.
+- **Spec checks**: extra inputs whose answer follows from the prompt, run against the
+  reference solution.
+
+## Code
+| Path | Role |
+|---|---|
+| `evaluate.py` | runs all the steps |
+| `evaluator/dataset.py` | downloads and reads the problems |
+| `evaluator/problems.py` | input categories and spec checks per problem |
+| `evaluator/maven_project.py` | generates and runs the Java project |
+| `evaluator/java_calls.py` | reads the inputs from the official tests |
+| `evaluator/reports.py`, `results.py`, `charts.py` | read reports, write tables and charts |
+| `maven/` | build file with pinned tool versions, and the Maven Wrapper |
+
+Unit tests of the tool: `python -m unittest`
+
+## AI use
+Claude Code was used to help design and write this project.

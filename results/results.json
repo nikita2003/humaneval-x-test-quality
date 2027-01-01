@@ -1,0 +1,288 @@
+[
+  {
+    "problem": "Java/3",
+    "method": "belowZero",
+    "difficulty": "easy",
+    "test_calls": 6,
+    "unreadable_calls": 0,
+    "mutants_killed": 6,
+    "mutants_total": 6,
+    "mutation_score": 100.0,
+    "line_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "survivors": [],
+    "input_categories": [
+      {
+        "kind": "normal",
+        "label": "balance goes below zero",
+        "tests": 3
+      },
+      {
+        "kind": "normal",
+        "label": "balance stays at or above zero",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "balance returns to exactly 0",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "first operation is a withdrawal",
+        "tests": 0
+      },
+      {
+        "kind": "boundary",
+        "label": "single operation",
+        "tests": 0
+      },
+      {
+        "kind": "empty",
+        "label": "no operations",
+        "tests": 1
+      },
+      {
+        "kind": "invalid",
+        "label": "null operation",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "100+ operations",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "balance passes the int range",
+        "tests": 0
+      }
+    ],
+    "spec_checks": [
+      {
+        "input": "Arrays.asList(-1)",
+        "expected": "true",
+        "actual": "true",
+        "passed": true,
+        "reason": "a single withdrawal from zero"
+      },
+      {
+        "input": "Arrays.asList(5, -5)",
+        "expected": "false",
+        "actual": "false",
+        "passed": true,
+        "reason": "zero is not below zero"
+      },
+      {
+        "input": "Arrays.asList(2000000000, 2000000000)",
+        "expected": "false",
+        "actual": "true",
+        "passed": false,
+        "reason": "two deposits can never make the balance negative"
+      }
+    ]
+  },
+  {
+    "problem": "Java/126",
+    "method": "isSorted",
+    "difficulty": "medium",
+    "test_calls": 13,
+    "unreadable_calls": 0,
+    "mutants_killed": 14,
+    "mutants_total": 16,
+    "mutation_score": 87.5,
+    "line_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "survivors": [
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 12,
+        "mutator": "ConditionalsBoundaryMutator",
+        "description": "changed conditional boundary",
+        "code": "for (int i = 0; i < lst.size() - 2; i++) {"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 13,
+        "mutator": "RemoveConditionalMutator_EQUAL_IF",
+        "description": "removed conditional - replaced equality check with true",
+        "code": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {"
+      }
+    ],
+    "input_categories": [
+      {
+        "kind": "normal",
+        "label": "sorted, no duplicates",
+        "tests": 7
+      },
+      {
+        "kind": "normal",
+        "label": "not sorted",
+        "tests": 3
+      },
+      {
+        "kind": "boundary",
+        "label": "single element",
+        "tests": 2
+      },
+      {
+        "kind": "boundary",
+        "label": "a value appears exactly twice",
+        "tests": 1
+      },
+      {
+        "kind": "boundary",
+        "label": "a value appears 3+ times",
+        "tests": 2
+      },
+      {
+        "kind": "empty",
+        "label": "empty list",
+        "tests": 1
+      },
+      {
+        "kind": "invalid",
+        "label": "negative number",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "100+ elements",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "value above 127 appears 3+ times",
+        "tests": 0
+      }
+    ],
+    "spec_checks": [
+      {
+        "input": "Arrays.asList(127, 127, 127)",
+        "expected": "false",
+        "actual": "false",
+        "passed": true,
+        "reason": "three copies of one number"
+      },
+      {
+        "input": "Arrays.asList(128, 128, 128)",
+        "expected": "false",
+        "actual": "true",
+        "passed": false,
+        "reason": "three copies of one number"
+      },
+      {
+        "input": "Arrays.asList(200, 200)",
+        "expected": "true",
+        "actual": "true",
+        "passed": true,
+        "reason": "only one duplicate"
+      }
+    ]
+  },
+  {
+    "problem": "Java/129",
+    "method": "minPath",
+    "difficulty": "hard",
+    "test_calls": 11,
+    "unreadable_calls": 0,
+    "mutants_killed": 29,
+    "mutants_total": 31,
+    "mutation_score": 93.5,
+    "line_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "survivors": [
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 8,
+        "mutator": "MathMutator",
+        "description": "Replaced integer multiplication with division",
+        "code": "int val = n * n + 1;"
+      },
+      {
+        "killed": false,
+        "status": "SURVIVED",
+        "line": 8,
+        "mutator": "MathMutator",
+        "description": "Replaced integer addition with subtraction",
+        "code": "int val = n * n + 1;"
+      }
+    ],
+    "input_categories": [
+      {
+        "kind": "normal",
+        "label": "1 is inside the grid",
+        "tests": 3
+      },
+      {
+        "kind": "normal",
+        "label": "even k",
+        "tests": 6
+      },
+      {
+        "kind": "normal",
+        "label": "odd k above 1",
+        "tests": 4
+      },
+      {
+        "kind": "boundary",
+        "label": "1 is on an edge",
+        "tests": 2
+      },
+      {
+        "kind": "boundary",
+        "label": "1 is in a corner",
+        "tests": 6
+      },
+      {
+        "kind": "boundary",
+        "label": "smallest grid (2x2)",
+        "tests": 2
+      },
+      {
+        "kind": "boundary",
+        "label": "shortest path (k = 1)",
+        "tests": 1
+      },
+      {
+        "kind": "empty",
+        "label": "empty grid",
+        "tests": 0
+      },
+      {
+        "kind": "invalid",
+        "label": "k below 1",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "10x10 grid or larger",
+        "tests": 0
+      },
+      {
+        "kind": "large",
+        "label": "k of 100 or more",
+        "tests": 0
+      }
+    ],
+    "spec_checks": [
+      {
+        "input": "Arrays.asList(Arrays.asList(4, 3), Arrays.asList(2, 1)), 2",
+        "expected": "[1, 2]",
+        "actual": "[1, 2]",
+        "passed": true,
+        "reason": "the smallest neighbour is on the left"
+      },
+      {
+        "input": "Arrays.asList(Arrays.asList(4, 2), Arrays.asList(3, 1)), 3",
+        "expected": "[1, 2, 1]",
+        "actual": "[1, 2, 1]",
+        "passed": true,
+        "reason": "the smallest neighbour is above"
+      }
+    ]
+  }
+]
