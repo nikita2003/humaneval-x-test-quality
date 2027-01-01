@@ -22,6 +22,12 @@ This downloads the dataset, runs everything and writes `results/`. The first run
 minute or more because it downloads the tools. To evaluate only some problems:
 `python evaluate.py --problems 3 126`.
 
+To score all 164 problems and rank the weakest test suites (about 2 minutes):
+
+```
+python evaluate.py --scan
+```
+
 ## Output
 | File | Content |
 |---|---|
@@ -30,6 +36,7 @@ minute or more because it downloads the tools. To evaluate only some problems:
 | `results/surviving_mutants.csv` | faulty versions that the official tests accept |
 | `results/scores.png` | mutation score and coverage chart |
 | `results/input_space.png` | input categories chart |
+| `results/scan/` | scores of all 164 problems, weakest first |
 
 ## What is measured
 - **Mutation testing** ([PIT](https://pitest.org), `STRONGER` mutators): killed mutants / total

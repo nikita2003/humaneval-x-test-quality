@@ -57,7 +57,6 @@
           <mutators><mutator>STRONGER</mutator></mutators>
           <outputFormats><param>XML</param><param>HTML</param></outputFormats>
           <timestampedReports>false</timestampedReports>
-          <threads>4</threads>
           <!-- Keep the JaCoCo agent out of the mutation run. -->
           <parseSurefireArgLine>false</parseSurefireArgLine>
         </configuration>

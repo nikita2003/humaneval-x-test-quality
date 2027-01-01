@@ -62,6 +62,22 @@ def draw_input_space(path, results):
     _save(figure, path)
 
 
+def draw_score_distribution(path, rows):
+    scores = [r["mutation_score"] for r in rows if r["mutation_score"] is not None]
+    figure, axes = plt.subplots(figsize=(8, 4), layout="constrained")
+    counts, edges, bars = axes.hist(scores, bins=range(0, 101, 10), rwidth=0.9, color=FULL)
+    axes.bar_label(bars, [f"{int(c)}" if c else "" for c in counts], padding=2, color=INK)
+    axes.set_xticks(edges, [f"{int(e)}%" for e in edges], color=MUTED)
+    axes.set_yticks([])
+    axes.tick_params(length=0)
+    axes.spines[["left", "top", "right"]].set_visible(False)
+    axes.spines["bottom"].set_color(GRID)
+    axes.set_xlabel("Mutation score", color=INK)
+    axes.set_ylabel("Number of problems", color=INK)
+    figure.suptitle(f"Mutation score of the official tests, {len(scores)} Java problems", color=INK)
+    _save(figure, path)
+
+
 def _save(figure, path):
     # An empty Software field keeps the file identical between matplotlib versions.
     figure.savefig(path, dpi=200, facecolor="white", metadata={"Software": None})

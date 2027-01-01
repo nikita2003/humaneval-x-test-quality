@@ -73,10 +73,11 @@ def run_maven(root):
     """Run the tests with coverage, then mutation testing."""
     wrapper = [str(TEMPLATE / "mvnw.cmd")] if os.name == "nt" else ["sh", str(TEMPLATE / "mvnw")]
     goals = ["test", "org.pitest:pitest-maven:mutationCoverage"]
+    threads = min(8, max(1, (os.cpu_count() or 2) // 2))  # leave the computer usable
     log = Path(root) / "maven.log"
     with open(log, "w", encoding="utf-8") as output:
         code = subprocess.run(
-            [*wrapper, "-B", "-f", str(Path(root) / "pom.xml"), *goals],
+            [*wrapper, "-B", f"-Dthreads={threads}", "-f", str(Path(root) / "pom.xml"), *goals],
             stdout=output, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
         ).returncode
     if code:

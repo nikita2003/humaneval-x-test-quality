@@ -6,7 +6,6 @@ import json
 
 def build_result(number, method, difficulty, source, coverage, mutants, categories,
                  calls, skipped_calls, spec_checks):
-    lines = source.split("\n")
     killed = sum(m["killed"] for m in mutants)
     return {
         "problem": f"Java/{number}",
@@ -19,12 +18,24 @@ def build_result(number, method, difficulty, source, coverage, mutants, categori
         "mutation_score": _percent(killed, len(mutants)),
         "line_coverage": _percent(**coverage["line"]),
         "branch_coverage": _percent(**coverage["branch"]),
-        "survivors": [
-            {**m, "code": lines[m["line"] - 1].strip()} for m in mutants if not m["killed"]
-        ],
+        "survivors": find_survivors(source, mutants),
         "input_categories": categories,
         "spec_checks": spec_checks,
     }
+
+
+def find_survivors(source, mutants):
+    """Mutants the tests missed, each with the source line it changes."""
+    lines = source.split("\n")
+    return [{**m, "code": lines[m["line"] - 1].strip()} for m in mutants if not m["killed"]]
+
+
+def survivor_rows(problem, survivors):
+    return [
+        {"problem": problem, "line": m["line"], "code": m["code"],
+         "mutation": m["description"], "status": m["status"]}
+        for m in survivors
+    ]
 
 
 def _percent(covered, total):
@@ -42,16 +53,38 @@ def summary_row(result):
     }
 
 
+def scan_row(number, method, calls, mutants, coverage):
+    """The automatic measures only, for scanning the whole benchmark."""
+    killed = sum(m["killed"] for m in mutants)
+    return {
+        "problem": f"Java/{number}",
+        "method": method,
+        "test_calls": calls,
+        "mutants_killed": killed,
+        "mutants_total": len(mutants),
+        "mutation_score": _percent(killed, len(mutants)),
+        "line_coverage": _percent(**coverage["line"]),
+        "branch_coverage": _percent(**coverage["branch"]),
+    }
+
+
+def rank_weakest_first(rows):
+    return sorted(rows, key=lambda r: (r["mutation_score"] is None, r["mutation_score"]))
+
+
+def write_scan(folder, rows, survivors):
+    folder.mkdir(parents=True, exist_ok=True)
+    _write_csv(folder / "scan.csv", rows)
+    _write_csv(folder / "surviving_mutants.csv", survivors)
+
+
 def write_results(folder, results):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "results.json").write_text(
         json.dumps(results, indent=2) + "\n", encoding="utf-8", newline="\n")
     _write_csv(folder / "summary.csv", [summary_row(r) for r in results])
     _write_csv(folder / "surviving_mutants.csv", [
-        {"problem": r["problem"], "line": m["line"], "code": m["code"],
-         "mutation": m["description"], "status": m["status"]}
-        for r in results for m in r["survivors"]
-    ])
+        row for r in results for row in survivor_rows(r["problem"], r["survivors"])])
 
 
 def _write_csv(path, rows):

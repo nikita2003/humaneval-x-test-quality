@@ -1,6 +1,6 @@
 import unittest
 
-from evaluator.results import build_result, summary_row
+from evaluator.results import build_result, rank_weakest_first, scan_row, summary_row
 
 
 class ResultsTest(unittest.TestCase):
@@ -36,3 +36,21 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(row["missing_categories"], "b")
         self.assertEqual(row["reference_bugs_missed"], 1)
         self.assertEqual(row["test_calls"], 6)
+
+
+class ScanTest(unittest.TestCase):
+    def test_weakest_suite_comes_first_and_unscored_last(self):
+        rows = [
+            {"problem": "Java/1", "mutation_score": 90.0},
+            {"problem": "Java/2", "mutation_score": None},
+            {"problem": "Java/3", "mutation_score": 40.0},
+        ]
+        self.assertEqual(
+            [r["problem"] for r in rank_weakest_first(rows)], ["Java/3", "Java/1", "Java/2"])
+
+    def test_scan_row_without_mutants_has_no_score(self):
+        empty = {"covered": 0, "total": 0}
+        row = scan_row(number=23, method="strlen", calls=3, mutants=[],
+                       coverage={"line": {"covered": 1, "total": 1}, "branch": empty})
+        self.assertIsNone(row["mutation_score"])
+        self.assertEqual((row["problem"], row["line_coverage"]), ("Java/23", 100.0))
